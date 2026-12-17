@@ -18,8 +18,6 @@ const getMemoizedMapHashKey = (
   return `${dimensions?.height}x${dimensions?.width}-${themeKey}-${property}-${value}`;
 };
 
-const memoizedThemes: WeakMap<BaseTheme, any> = new WeakMap();
-
 const createRestyleFunction = <
   Theme extends BaseTheme = BaseTheme,
   TProps extends {[key: string]: any} = {[key: string]: any},
@@ -37,6 +35,8 @@ const createRestyleFunction = <
   styleProperty?: S;
   themeKey?: K;
 }) => {
+  // Functions can share an input property but use different outputs or transforms.
+  const memoizedThemes: WeakMap<BaseTheme, any> = new WeakMap();
   const styleProp = styleProperty || property.toString();
 
   const func: RestyleFunction<TProps, Theme, S | P> = (
