@@ -101,6 +101,21 @@ describe('createRestyleFunction', () => {
         });
       });
 
+      it('isolates cached styles across functions with the same input', () => {
+        const shadow = createRestyleFunction({
+          property: 'opacity',
+          themeKey: 'opacities',
+          styleProperty: 'shadowOpacity',
+        });
+        const props = {opacity: 'almostOpaque'};
+        const context = {theme, dimensions};
+        const original = styleFunc.func(props, context);
+
+        expect(original).toStrictEqual({opacity: 0.9});
+        expect(shadow.func(props, context)).toStrictEqual({shadowOpacity: 0.9});
+        expect(styleFunc.func(props, context)).toBe(original);
+      });
+
       it('supports screen-size specific props', () => {
         expect(
           styleFunc.func(
