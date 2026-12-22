@@ -5,6 +5,10 @@ import {BaseTheme, RNStyle, Dimensions} from '../types';
 
 import useTheme from './useTheme';
 
+// Objects, such as responsive values, would otherwise all become "[object Object]"
+const serialize = (value: unknown) =>
+  typeof value === 'object' ? JSON.stringify(value) : String(value);
+
 const filterRestyleProps = <
   TRestyleProps,
   TProps extends {[key: string]: unknown} & TRestyleProps,
@@ -21,7 +25,9 @@ const filterRestyleProps = <
   for (const key in componentProps) {
     if (omitPropertiesMap[key as keyof TProps]) {
       restyleProps[key] = componentProps[key];
-      serializedRestyleProps += `${String(key)}:${componentProps[key]};`;
+      serializedRestyleProps += `${String(key)}:${serialize(
+        componentProps[key],
+      )};`;
     } else {
       cleanProps[key] = componentProps[key];
     }

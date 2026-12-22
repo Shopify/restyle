@@ -60,4 +60,19 @@ describe('Use restyle', () => {
       {padding: 8},
     ]);
   });
+
+  it('updates styles when a responsive prop changes', () => {
+    const element = (space: 'none' | 'm') => (
+      <ThemeProvider theme={theme}>
+        <Container margin={{phone: space}} />
+      </ThemeProvider>
+    );
+    const renderer = render(element('none'));
+
+    renderer.update(element('m'));
+
+    expect(renderer.root.findByType(View).props.style).toStrictEqual([
+      {margin: 8},
+    ]);
+  });
 });
