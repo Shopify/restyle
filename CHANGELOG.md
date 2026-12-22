@@ -8,6 +8,7 @@ and adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 ## Next
 
 - Chore: Use npm trusted publishing and isolate package builds from publishing permissions.
+- Fixed: `composeRestyleFunctions` type error with `border` or `position` when the theme omits `borderRadii` or `zIndices`
 
 ## 2.4.5 - 2025-03-19
 
