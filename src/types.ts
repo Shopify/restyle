@@ -64,7 +64,12 @@ export interface RestyleFunctionContainer<
   TProps extends {[key: string]: any},
   Theme extends BaseTheme = BaseTheme,
   P extends keyof TProps = keyof TProps,
-  K extends keyof Theme | undefined = keyof Theme | undefined,
+  // Includes the optional known keys (e.g. `borderRadii`), so functions using
+  // them still compose for a theme that does not define them
+  K extends keyof Theme | keyof KnownBaseTheme | undefined =
+    | keyof Theme
+    | keyof KnownBaseTheme
+    | undefined,
 > {
   property: P;
   themeKey: K | undefined;
