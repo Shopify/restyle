@@ -7,6 +7,7 @@ and adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 ## Next
 
+- Fixed: `visible` in a variant no longer throws `funcsMap[key] is not a function`.
 - Chore: Use npm trusted publishing and isolate package builds from publishing permissions.
 
 ## 2.4.5 - 2025-03-19
