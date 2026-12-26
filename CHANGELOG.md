@@ -7,6 +7,7 @@ and adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 ## Next
 
+- Fixed: Components with a variant no longer throw when the theme has no entry for the variant key or no `defaults` under it.
 - Chore: Use npm trusted publishing and isolate package builds from publishing permissions.
 
 ## 2.4.5 - 2025-03-19
