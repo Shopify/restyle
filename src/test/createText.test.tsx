@@ -155,4 +155,32 @@ describe('createText', () => {
       },
     ]);
   });
+
+  it('renders when the theme has no textVariants', () => {
+    const {textVariants: _, ...themeWithoutVariants} = theme;
+
+    const {root} = render(
+      <ThemeProvider theme={themeWithoutVariants}>
+        <Text color="grey">Some text</Text>
+      </ThemeProvider>,
+    );
+
+    expect(root.findByType(RNText).props.style).toStrictEqual([
+      {color: palette.grey},
+    ]);
+  });
+
+  it('renders when textVariants has no defaults', () => {
+    const {defaults: _, ...textVariants} = theme.textVariants;
+
+    const {root} = render(
+      <ThemeProvider theme={{...theme, textVariants}}>
+        <Text color="grey">Some text</Text>
+      </ThemeProvider>,
+    );
+
+    expect(root.findByType(RNText).props.style).toStrictEqual([
+      {color: palette.grey},
+    ]);
+  });
 });

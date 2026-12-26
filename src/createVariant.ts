@@ -50,9 +50,12 @@ function createVariant<
     themeKey,
   });
   const func: RestyleFunction<TProps, Theme> = (props, {theme, dimensions}) => {
-    const expandedProps = styleFunction.func(props, {theme, dimensions})[
-      property
-    ];
+    // useRestyle falls back to 'defaults', which themes are not required to define
+    const isMissingDefaults =
+      props[property] === 'defaults' && !theme[themeKey]?.defaults;
+    const expandedProps = isMissingDefaults
+      ? undefined
+      : styleFunction.func(props, {theme, dimensions})[property];
 
     const variantDefaults = theme[themeKey]
       ? (theme[themeKey].defaults as Partial<AllProps<Theme>>)
