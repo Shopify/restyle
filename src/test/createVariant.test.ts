@@ -229,4 +229,13 @@ describe('createVariant', () => {
       color: '#111111',
     });
   });
+
+  it('supports the visible prop', () => {
+    const variant = createVariant({themeKey: 'cardVariants'});
+    const cardTheme = {...theme, cardVariants: {hidden: {visible: false}}};
+
+    expect(
+      variant.func({variant: 'hidden'}, {theme: cardTheme, dimensions}),
+    ).toStrictEqual({display: 'none'});
+  });
 });

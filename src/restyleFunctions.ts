@@ -270,6 +270,7 @@ export const textShadow = [
 export const all = [
   color,
   opacity,
+  visible,
   backgroundColor,
   backgroundColorShorthand,
   ...spacing,
@@ -390,6 +391,7 @@ export type AllProps<Theme extends BaseTheme> = BackgroundColorProps<Theme> &
   BackgroundColorShorthandProps<Theme> &
   ColorProps<Theme> &
   OpacityProps<Theme> &
+  VisibleProps<Theme> &
   SpacingProps<Theme> &
   SpacingShorthandProps<Theme> &
   TypographyProps<Theme> &
