@@ -7,6 +7,7 @@ and adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 ## Next
 
+- Fixed: The published type declarations no longer import `BaseTheme` from a non-existent `types` module.
 - Chore: Use npm trusted publishing and isolate package builds from publishing permissions.
 
 ## 2.4.5 - 2025-03-19
